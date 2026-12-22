@@ -1,6 +1,8 @@
 # A.R.T. Trier – Alter Abfuhrkalender
 
-GitHub-Pages-Seite, die den **besseren alten Kalender-Stil** von A.R.T. wiederherstellt.
+Simple Konverter-Seite, die den **besseren alten Kalender-Stil** von A.R.T. wiederherstellt.
+
+### **--> [Zur Seite](https://bitte-ein-git.github.io/art_alt/)**
 
 Du lädst dein aktuelles A.R.T.-Abfuhrkalender-PDF hoch und bekommst denselben Kalender zurück – nur mit **farbigen Markierungen am jeweiligen Tag** statt schwarzer Punkte und Textlisten unter den Monaten.
 
