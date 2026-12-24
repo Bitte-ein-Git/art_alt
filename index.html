@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>A.R.T. Trier – Alter Abfuhrkalender</title>
+  <title>A.R.T. - Kalender PDF</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --teal: #2a7a7b;
+      --teal: #1c7c80;
       --bg: #f4f6f7;
       --card: #fff;
       --text: #222;
@@ -24,11 +24,15 @@
     header {
       background: var(--teal);
       color: #fff;
-      padding: 1.25rem 1.5rem;
+      padding: 1.5rem 1.5rem 1.4rem;
       text-align: center;
     }
-    header h1 { margin: 0; font-size: 1.4rem; font-weight: 600; }
-    header p { margin: 0.35rem 0 0; opacity: 0.9; font-size: 0.95rem; }
+    header h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
     main {
       max-width: 520px;
       margin: 1.5rem auto;
@@ -40,10 +44,45 @@
       padding: 1.5rem;
       box-shadow: 0 2px 12px rgba(0,0,0,.06);
     }
-    p.desc {
-      margin: 0 0 1.25rem;
+    .intro p {
+      margin: 0 0 0.75rem;
       font-size: 0.95rem;
-      color: #444;
+      color: #333;
+    }
+    .intro p.lead {
+      font-weight: 600;
+      color: #1c7c80;
+      font-size: 0.98rem;
+    }
+    .steps {
+      background: #f4f8f8;
+      border-radius: 8px;
+      padding: 0.9rem 1rem 0.9rem 1.1rem;
+      margin: 1rem 0 1.25rem;
+      font-size: 0.92rem;
+    }
+    .steps strong {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: #222;
+    }
+    .steps ol {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .steps li {
+      margin-bottom: 0.3rem;
+    }
+    .steps li:last-child {
+      margin-bottom: 0;
+    }
+    .steps a {
+      color: var(--teal);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .steps a:hover {
+      text-decoration: underline;
     }
     label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
     input[type="file"] {
@@ -75,46 +114,67 @@
     .status.info { display: block; background: #e8f4f4; color: #1a5a5b; }
     .status.error { display: block; background: #fdeaea; color: #a33; }
     .status.ok { display: block; background: #e8f8e8; color: #1a6a1a; }
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.25rem;
-      margin-top: 1.5rem;
-      font-size: 0.9rem;
-    }
-    .legend span {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      display: inline-block;
+    .privacy {
+      margin-top: 1.25rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid #eee;
+      font-size: 0.82rem;
+      color: #666;
+      text-align: center;
     }
     footer {
       text-align: center;
-      font-size: 0.8rem;
-      color: #888;
+      font-size: 0.85rem;
+      color: #666;
       padding: 1rem;
+    }
+    footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #555;
+      text-decoration: none;
+      vertical-align: middle;
+    }
+    footer a:hover {
+      color: var(--teal);
+      text-decoration: underline;
+    }
+    footer svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>A.R.T. Trier – Alter Abfuhrkalender</h1>
-    <p>Farbige Markierungen statt Punkte und Listen</p>
+    <h1>A.R.T. Trier<br>Alter Abfuhrkalender</h1>
   </header>
 
   <main>
     <div class="card">
-      <p class="desc">
-        Lade hier deinen aktuellen A.R.T.-Abfuhrkalender als PDF hoch
-        (den du auf art-trier.de heruntergeladen hast). Du bekommst denselben
-        Kalender zurück – nur mit <strong>farbigen Markierungen am jeweiligen Tag</strong>
-        statt schwarzer Punkte und Textlisten unter den Monaten.
-      </p>
+      <div class="intro">
+        <p class="lead">Einfacher Konverter, der den alten, farbigen Kalender-Stil wiederherstellt.</p>
+        <p>
+          Hol dir das A.R.T.-Abfuhrkalender-PDF deines Ortes im gewohnten Design zurück – mit
+          <strong>farbigen Markierungen direkt am jeweiligen Tag</strong> statt der neuen kleinen Punkte
+          und Terminlisten unter den Monaten.
+        </p>
+        <p>
+          Fallen mehrere Abfallarten auf denselben Tag, werden sie wie früher als geteilter Kreis dargestellt.
+        </p>
+      </div>
+
+      <div class="steps">
+        <strong>So geht’s:</strong>
+        <ol>
+          <li>Auf <a href="https://www.art-trier.de" target="_blank" rel="noopener noreferrer">art-trier.de</a> den Abfuhrkalender deines Ortes (bzw. deiner Straße) als PDF herunterladen.</li>
+          <li>Die heruntergeladene PDF-Datei hier hochladen.</li>
+          <li>Auf „Altes Design erzeugen“ klicken → fertig!</li>
+        </ol>
+      </div>
 
       <label for="pdfFile">Aktuelles Kalender-PDF</label>
       <input type="file" id="pdfFile" accept="application/pdf,.pdf" />
@@ -123,32 +183,35 @@
 
       <div class="status" id="status"></div>
 
-      <div class="legend">
-        <span><i class="dot" style="background:#F5C518"></i> Gelber Sack</span>
-        <span><i class="dot" style="background:#1A8FD1"></i> Papier</span>
-        <span><i class="dot" style="background:#8B5A2B"></i> Alttextilien</span>
-        <span><i class="dot" style="background:#222"></i> Restabfall</span>
+      <div class="privacy">
+        Die Konvertierung erfolgt vollständig lokal in deinem Browser (pdf.js &amp; jsPDF). Es werden keine Daten gesammelt oder übertragen.
       </div>
     </div>
   </main>
 
   <footer>
-    Inoffizielles Hobby-Projekt · github.com/Bitte-ein-Git/art_alt
+    <a href="https://github.com/Bitte-ein-Git/art_alt" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+      </svg>
+      <span>· GitHub: Bitte-ein-Git/art_alt</span>
+    </a>
   </footer>
 
   <script>
-    const YEAR = 2027;
+    const DEFAULT_YEAR = 2027;
     const MONTH_NAMES = [
       "Januar", "Februar", "März", "April", "Mai", "Juni",
       "Juli", "August", "September", "Oktober", "November", "Dezember"
     ];
     const WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
     const COLORS = {
-      gelber:  [245, 197, 24],
-      papier:  [26, 143, 209],
-      alttext: [139, 90, 43],
-      rest:    [34, 34, 34]
+      rest:    [0, 0, 0],
+      papier:  [0, 159, 227],
+      gelber:  [255, 213, 0],
+      alttext: [139, 90, 43]
     };
+    const TEAL = [28, 124, 128];
 
     pdfjsLib.GlobalWorkerOptions.workerSrc =
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -182,16 +245,17 @@
       const dayMap = new Map();
       const order = ["gelber", "papier", "alttext", "rest"];
 
-      let address = "";
-      // PLZ + Ort, optional Straße (often on next "line" in extracted text)
+      let addressLines = [];
       const plzOrt = text.match(/(\d{5})\s+([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß\-]*)/);
       if (plzOrt) {
-        address = plzOrt[1] + " " + plzOrt[2];
-        // try street after the city name
-        const after = text.slice(plzOrt.index + plzOrt[0].length, plzOrt.index + plzOrt[0].length + 80);
+        let cityLine = plzOrt[1] + " " + plzOrt[2];
+        const after = text.slice(plzOrt.index + plzOrt[0].length, plzOrt.index + plzOrt[0].length + 90);
         const street = after.match(/[,\s]+([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9\s\.\-]{2,40}?\s*\d+[a-zA-Z]?)/);
         if (street) {
-          address += ", " + street[1].replace(/\s+/g, " ").trim();
+          addressLines.push(cityLine + ",");
+          addressLines.push(street[1].replace(/\s+/g, " ").trim());
+        } else {
+          addressLines.push(cityLine);
         }
       }
 
@@ -224,69 +288,106 @@
       for (const [k, set] of dayMap) {
         result.set(k, order.filter(t => set.has(t)));
       }
-      return { dayMap: result, address };
+
+      let servicePhone = "0651 9491414";
+      let serviceEmail = "info@art-trier.de";
+      const phoneMatch = text.match(/Service-Telefon\s*([\d\s\/\-]+)/i);
+      if (phoneMatch) servicePhone = phoneMatch[1].trim();
+      const emailMatch = text.match(/[A-Za-z0-9._%+\-]+@art-trier\.de/i);
+      if (emailMatch) serviceEmail = emailMatch[0].trim();
+
+      return { dayMap: result, addressLines, servicePhone, serviceEmail };
     }
 
-    function drawDayMarker(doc, cx, cy, r, types) {
-      if (types.length === 0) return;
+    function drawMarkerCanvas(types, size) {
+      const canvas = document.createElement("canvas");
+      const scale = 6;
+      const px = Math.round(size * scale);
+      canvas.width = px;
+      canvas.height = px;
+      const ctx = canvas.getContext("2d");
+      const cx = px / 2;
+      const cy = px / 2;
+      const r = px / 2;
+
       if (types.length === 1) {
-        doc.setFillColor(...COLORS[types[0]]);
-        doc.circle(cx, cy, r, "F");
-        return;
+        const c = COLORS[types[0]];
+        ctx.fillStyle = "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")";
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (types.length === 2) {
+        const c1 = COLORS[types[0]];
+        ctx.fillStyle = "rgb(" + c1[0] + "," + c1[1] + "," + c1[2] + ")";
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, Math.PI * 0.5, Math.PI * 1.5);
+        ctx.closePath();
+        ctx.fill();
+
+        const c2 = COLORS[types[1]];
+        ctx.fillStyle = "rgb(" + c2[0] + "," + c2[1] + "," + c2[2] + ")";
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, -Math.PI * 0.5, Math.PI * 0.5);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        const slice = (Math.PI * 2) / types.length;
+        let start = -Math.PI * 0.5;
+        types.forEach(t => {
+          const c = COLORS[t];
+          ctx.fillStyle = "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")";
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, r, start, start + slice);
+          ctx.closePath();
+          ctx.fill();
+          start += slice;
+        });
       }
-      const [t1, t2] = types;
-      doc.setFillColor(...COLORS[t1]);
-      doc.circle(cx - r * 0.25, cy, r * 0.9, "F");
-      doc.setFillColor(...COLORS[t2]);
-      doc.circle(cx + r * 0.25, cy, r * 0.9, "F");
+
+      return canvas.toDataURL("image/png");
     }
 
-    function generatePdf(dayMap, address, year) {
+    function generatePdf(dayMap, addressLines, year, servicePhone, serviceEmail) {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
       const pageW = 210;
       const pageH = 297;
 
-      // --- Header matching original layout ---
-      // A.R.T. wordmark (teal, like official PDF)
       doc.setFont("helvetica", "bold");
-      doc.setFontSize(24);
-      doc.setTextColor(42, 122, 123);
-      doc.text("A.R.T.", 12, 15);
+      doc.setFontSize(26);
+      doc.setTextColor(...TEAL);
+      doc.text("A.R.T.", 14, 21);
 
-      // Title top-right
-      doc.setFontSize(13);
-      doc.setTextColor(42, 122, 123);
       doc.setFont("helvetica", "bold");
-      doc.text("ABFUHRKALENDER " + year, pageW - 12, 12, { align: "right" });
+      doc.setFontSize(15);
+      doc.setTextColor(...TEAL);
+      doc.text("ABFUHRKALENDER " + year, pageW - 14, 17, { align: "right" });
 
-      // Address under title
-      if (address) {
+      if (addressLines && addressLines.length > 0) {
         doc.setFont("helvetica", "normal");
-        doc.setFontSize(9);
+        doc.setFontSize(10);
         doc.setTextColor(60, 60, 60);
-        // support multiline address (PLZ Ort / Straße)
-        const parts = address.split(",").map(s => s.trim()).filter(Boolean);
-        if (parts.length >= 2) {
-          doc.text(parts[0], pageW - 12, 17, { align: "right" });
-          doc.text(parts.slice(1).join(", "), pageW - 12, 21, { align: "right" });
-        } else {
-          doc.text(address, pageW - 12, 17, { align: "right" });
-        }
+        addressLines.forEach((line, idx) => {
+          doc.text(line, pageW - 14, 23 + idx * 4.5, { align: "right" });
+        });
       }
 
       const cols = 3;
       const rows = 4;
-      const marginX = 8;
-      const marginTop = 26;
-      const gapX = 5;
-      const gapY = 4;
+      const marginX = 12;
+      const marginTop = 34;
+      const gapX = 9;
+      const gapY = 8;
+      const footerSpace = 28;
       const blockW = (pageW - 2 * marginX - (cols - 1) * gapX) / cols;
-      const blockH = (pageH - marginTop - 22 - (rows - 1) * gapY) / rows;
+      const blockH = (pageH - marginTop - footerSpace - (rows - 1) * gapY) / rows;
 
-      const headerBarH = 6.5;
-      const weekdayH = 4.5;
-      const dayAreaH = blockH - headerBarH - weekdayH - 1;
+      const titleH = 6.5;
+      const weekdayH = 6.5;
+      const dayAreaH = blockH - titleH - weekdayH - 1;
       const dayCellW = blockW / 7;
       const dayCellH = dayAreaH / 6;
 
@@ -296,19 +397,24 @@
         const bx = marginX + col * (blockW + gapX);
         const by = marginTop + row * (blockH + gapY);
 
-        doc.setFillColor(42, 122, 123);
-        doc.roundedRect(bx, by, blockW, headerBarH, 1, 1, "F");
-        doc.setTextColor(255, 255, 255);
+        doc.setTextColor(25, 25, 25);
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(9);
-        doc.text(MONTH_NAMES[m - 1].toUpperCase(), bx + blockW / 2, by + 4.5, { align: "center" });
+        doc.setFontSize(10);
+        doc.text(MONTH_NAMES[m - 1] + " " + year, bx + blockW / 2, by + 4.2, { align: "center" });
 
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(6.5);
-        doc.setTextColor(42, 122, 123);
+        const pillGap = 0.8;
+        const pillW = dayCellW - pillGap;
+        const pillH = 5.2;
+        const pillY = by + titleH;
+
         for (let d = 0; d < 7; d++) {
-          const x = bx + d * dayCellW + dayCellW / 2;
-          doc.text(WEEKDAYS[d], x, by + headerBarH + 3.5, { align: "center" });
+          const px = bx + d * dayCellW + pillGap / 2;
+          doc.setFillColor(242, 245, 245);
+          doc.roundedRect(px, pillY, pillW, pillH, 1.2, 1.2, "F");
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(6.8);
+          doc.setTextColor(...TEAL);
+          doc.text(WEEKDAYS[d], px + pillW / 2, pillY + 3.6, { align: "center" });
         }
 
         const first = new Date(year, m - 1, 1);
@@ -316,26 +422,27 @@
         const daysInMonth = new Date(year, m, 0).getDate();
         let c = startCol;
         let r = 0;
-        const dayStartY = by + headerBarH + weekdayH;
+        const dayStartY = by + titleH + weekdayH + 0.8;
+        const markerD = Math.min(dayCellW, dayCellH) * 0.78;
 
         for (let day = 1; day <= daysInMonth; day++) {
           const cx = bx + c * dayCellW + dayCellW / 2;
           const cy = dayStartY + r * dayCellH + dayCellH / 2;
           const key = year + "-" + m + "-" + day;
           const types = dayMap.get(key) || [];
-          const markerR = Math.min(dayCellW, dayCellH) * 0.38;
 
           if (types.length > 0) {
-            drawDayMarker(doc, cx, cy, markerR, types);
+            const imgData = drawMarkerCanvas(types, 16);
+            doc.addImage(imgData, "PNG", cx - markerD / 2, cy - markerD / 2, markerD, markerD);
             doc.setTextColor(255, 255, 255);
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(7);
-            doc.text(String(day), cx, cy + 0.9, { align: "center" });
+            doc.setFontSize(7.2);
+            doc.text(String(day), cx, cy + 2.4 / 2.2, { align: "center" });
           } else {
-            doc.setTextColor(50, 50, 50);
+            doc.setTextColor(35, 35, 35);
             doc.setFont("helvetica", "normal");
-            doc.setFontSize(7);
-            doc.text(String(day), cx, cy + 0.9, { align: "center" });
+            doc.setFontSize(7.2);
+            doc.text(String(day), cx, cy + 2.4 / 2.2, { align: "center" });
           }
 
           c++;
@@ -343,33 +450,37 @@
         }
       }
 
+      doc.setDrawColor(225, 225, 225);
+      doc.setLineWidth(0.3);
+      doc.line(14, pageH - 22, pageW - 14, pageH - 22);
+
       const legY = pageH - 14;
-      doc.setFontSize(8);
+      doc.setFontSize(8.5);
       doc.setFont("helvetica", "normal");
       const items = [
-        { c: COLORS.gelber,  l: "Gelber Sack" },
-        { c: COLORS.papier,  l: "Papier" },
-        { c: COLORS.alttext, l: "Alttextilien" },
-        { c: COLORS.rest,    l: "Restabfall" }
+        { c: COLORS.rest,    l: "Restabfall",   w: 26 },
+        { c: COLORS.papier,  l: "Papier",       w: 22 },
+        { c: COLORS.gelber,  l: "Gelber Sack",  w: 29 },
+        { c: COLORS.alttext, l: "Alttextilien", w: 26 }
       ];
-      const totalLegW = items.length * 40;
-      let lx = (pageW - totalLegW) / 2;
+      let lx = 14;
       items.forEach(it => {
         doc.setFillColor(...it.c);
-        doc.circle(lx + 3, legY, 2.5, "F");
-        doc.setTextColor(50, 50, 50);
-        doc.text(it.l, lx + 7.5, legY + 1);
-        lx += 40;
+        doc.circle(lx + 2.5, legY, 2.5, "F");
+        doc.setTextColor(35, 35, 35);
+        doc.text(it.l, lx + 6.8, legY + 1.1);
+        lx += it.w + 4;
       });
 
-      doc.setFontSize(7);
-      doc.setTextColor(100, 100, 100);
-      doc.text(
-        "Altes A.R.T. Kalenderdesign - github.com/Bitte-ein-Git/art_alt",
-        pageW / 2, pageH - 5, { align: "center" }
-      );
+      doc.setFontSize(8.5);
+      doc.setTextColor(35, 35, 35);
+      doc.text("Service-Telefon " + servicePhone + "  " + serviceEmail, pageW - 14, legY + 1.1, { align: "right" });
 
-      doc.save("ART_Abfuhrkalender_" + year + "_alt.pdf");
+      doc.setFontSize(6.5);
+      doc.setTextColor(150, 150, 150);
+      doc.text("Quelle: github.com/Bitte-ein-Git/art_alt", pageW / 2, pageH - 5.5, { align: "center" });
+
+      doc.save("ART_Abfuhrkalender_" + year + ".pdf");
     }
 
     async function convertPdf() {
@@ -385,8 +496,8 @@
         const text = await extractTextFromPdf(file);
         setStatus("Termine werden erkannt …", "info");
         const yearMatch = text.match(/ABFUHRKALENDER\s*(20\d{2})/i);
-        const year = yearMatch ? parseInt(yearMatch[1], 10) : YEAR;
-        const { dayMap, address } = parseArtPdfText(text, year);
+        const year = yearMatch ? parseInt(yearMatch[1], 10) : DEFAULT_YEAR;
+        const { dayMap, addressLines, servicePhone, serviceEmail } = parseArtPdfText(text, year);
 
         if (dayMap.size === 0) {
           setStatus(
@@ -397,7 +508,7 @@
           return;
         }
 
-        generatePdf(dayMap, address, year);
+        generatePdf(dayMap, addressLines, year, servicePhone, serviceEmail);
         setStatus("Fertig – " + dayMap.size + " markierte Tage. PDF wurde heruntergeladen.", "ok");
       } catch (err) {
         console.error(err);
