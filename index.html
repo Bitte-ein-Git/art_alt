@@ -228,6 +228,31 @@
       el.className = "status " + (type || "info");
     }
 
+    function loadLogoImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth || img.width;
+          canvas.height = img.naturalHeight || img.height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          try {
+            resolve({
+              dataUrl: canvas.toDataURL("image/png"),
+              width: canvas.width,
+              height: canvas.height
+            });
+          } catch (e) {
+            resolve(null);
+          }
+        };
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
     async function extractTextFromPdf(file) {
       const buf = await file.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
@@ -350,16 +375,23 @@
       return canvas.toDataURL("image/png");
     }
 
-    function generatePdf(dayMap, addressLines, year, servicePhone, serviceEmail) {
+    async function generatePdf(dayMap, addressLines, year, servicePhone, serviceEmail) {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
       const pageW = 210;
       const pageH = 297;
 
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(26);
-      doc.setTextColor(...TEAL);
-      doc.text("A.R.T.", 14, 21);
+      const logo = await loadLogoImage("./assets/art.png");
+      if (logo) {
+        const logoH = 12;
+        const logoW = logoH * (logo.width / logo.height);
+        doc.addImage(logo.dataUrl, "PNG", 14, 11, logoW, logoH);
+      } else {
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(26);
+        doc.setTextColor(...TEAL);
+        doc.text("A.R.T.", 14, 21);
+      }
 
       doc.setFont("helvetica", "bold");
       doc.setFontSize(15);
@@ -508,7 +540,7 @@
           return;
         }
 
-        generatePdf(dayMap, addressLines, year, servicePhone, serviceEmail);
+        await generatePdf(dayMap, addressLines, year, servicePhone, serviceEmail);
         setStatus("Fertig – " + dayMap.size + " markierte Tage. PDF wurde heruntergeladen.", "ok");
       } catch (err) {
         console.error(err);
